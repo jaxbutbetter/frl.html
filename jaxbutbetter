@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>frl Search</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at top, #330000 0%, #0d0000 80%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #ff4d4d;
+      font-family: "Segoe UI", Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 4rem;
+      margin-bottom: 30px;
+      letter-spacing: 3px;
+      color: #ff1a1a;
+      text-shadow:
+        0 0 10px #ff0000,
+        0 0 25px #ff1a1a,
+        0 0 40px #990000;
+      font-weight: 900;
+      user-select: none;
+    }
+
+    .search-container {
+      width: 60%;
+      max-width: 650px;
+      display: flex;
+      background: rgba(40, 0, 0, 0.6);
+      border: 2px solid #660000;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 20px #ff000040;
+      backdrop-filter: blur(4px);
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 15px 20px;
+      font-size: 1.2rem;
+      color: #ffcccc;
+      background: rgba(20, 0, 0, 0.7);
+      border: none;
+      outline: none;
+    }
+
+    button {
+      padding: 15px 25px;
+      background: #ff1a1a;
+      border: none;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    button:hover {
+      background: #ff3333;
+      box-shadow: 0 0 12px #ff1a1a;
+    }
+
+    /* Subtle floating particles */
+    .particle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ff1a1a;
+      opacity: 0.4;
+      animation: float 7s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.4;
+      }
+      50% {
+        transform: translateY(-40px) scale(1.3);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.4;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>frl</h1>
+
+  <form action="https://duckduckgo.com/" method="GET">
+    <div class="search-container">
+      <input type="text" name="q" placeholder="search with frl..." />
+      <button type="submit">Go</button>
+    </div>
+  </form>
+
+  <!-- Random floating particles for effect -->
+  <script>
+    for (let i = 0; i < 25; i++) {
+      const dot = document.createElement("div");
+      dot.classList.add("particle");
+      dot.style.left = Math.random() * 100 + "vw";
+      dot.style.top = Math.random() * 100 + "vh";
+      dot.style.animationDelay = Math.random() * 5 + "s";
+      dot.style.animationDuration = 5 + Math.random() * 5 + "s";
+      document.body.appendChild(dot);
+    }
+  </script>
+</body>
+</html>
